@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Festival Accenture Construct — Ateliers de l'après-midi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-dark: #1E0436;
+      --purple-deep: #3B096C;
+      --glass-bg: rgba(255, 255, 255, 0.11);
+      --glass-border: rgba(255, 255, 255, 0.28);
+      --text-white: #FFFFFF;
+      --text-muted: rgba(255, 255, 255, 0.8);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #7C22CE 0%, #3E096E 45%, #1E0338 100%);
+      background-attachment: fixed;
+      color: var(--text-white);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .light-rays {
+      position: absolute;
+      top: -120px;
+      left: -80px;
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(161, 0, 255, 0.08) 45%, transparent 70%);
+      filter: blur(12px);
+    }
+
+    .watermark-chevron {
+      position: fixed;
+      right: -8%;
+      top: 18%;
+      width: 520px;
+      max-width: 85vw;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hanging-stars {
+      position: absolute;
+      top: 0;
+      right: 4%;
+      width: 340px;
+      height: 180px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.85;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(29, 4, 52, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .accenture-brand {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      user-select: none;
+    }
+
+    .accenture-chevron {
+      color: #C084FC;
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 0.7;
+      margin-left: 54px;
+      margin-bottom: 1px;
+    }
+
+    .accenture-word {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      line-height: 1;
+    }
+
+    .session-tag {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #E879F9, #FFFFFF);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+      transition: width 0.35s ease;
+    }
+
+    .container {
+      position: relative;
+      z-index: 5;
+      max-width: 760px;
+      width: 100%;
+      margin: 26px auto 0;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .hero-header {
+      margin-bottom: 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      margin-bottom: 10px;
+    }
+
+    .hero-header h1 {
+      font-size: 32px;
+      font-weight: 900;
+      margin: 0 0 8px 0;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-header p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* Bannière illustrative des ateliers */
+    .hero-banner-wrap {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 14px 34px rgba(15, 2, 29, 0.4);
+      margin-bottom: 22px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-banner-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 12px 32px rgba(15, 2, 29, 0.35);
+      margin-bottom: 22px;
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--purple-deep);
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .input-grid { grid-template-columns: 1fr; }
+      .glass-card { padding: 20px; }
+      .hero-header h1 { font-size: 26px; }
+      .atelier-btn { flex-direction: column; align-items: flex-start !important; }
+      .atelier-status { align-self: flex-end; }
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    input[type="text"], input[type="email"] {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.09);
+      transition: all 0.2s;
+    }
+
+    input::placeholder { color: rgba(255, 255, 255, 0.45); }
+
+    input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(216, 180, 254, 0.3);
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(24, 3, 44, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .pill-fav { background: #FFFFFF; color: var(--purple-deep); }
+    .pill-veto { background: rgba(244, 63, 94, 0.28); color: #FECDD3; border: 1px solid rgba(253, 164, 175, 0.5); }
+    .pill-neu { background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.85); }
+
+    .atelier-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      padding: 16px 18px;
+      margin: 10px 0;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .atelier-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .atelier-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .atelier-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .atelier-desc {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.74);
+      line-height: 1.35;
+    }
+
+    .atelier-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .atelier-btn.state-fav {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      color: var(--purple-deep);
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25);
+    }
+
+    .atelier-btn.state-fav .atelier-desc {
+      color: #581C87;
+    }
+
+    .atelier-btn.state-fav .atelier-status {
+      background: #F3E8FF;
+      color: #6B21A8;
+    }
+
+    .atelier-btn.state-veto {
+      background: rgba(190, 18, 60, 0.32);
+      border: 1px dashed rgba(253, 164, 175, 0.75);
+      color: #FFE4E6;
+    }
+
+    .atelier-btn.state-veto .atelier-title {
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+
+    .atelier-btn.state-veto .atelier-desc {
+      color: rgba(255, 228, 230, 0.65);
+    }
+
+    .atelier-btn.state-veto .atelier-status {
+      background: rgba(255, 255, 255, 0.15);
+      color: #FECDD3;
+    }
+
+    .submit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 18px 24px;
+      background: #FFFFFF;
+      color: var(--purple-deep);
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 16.5px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      margin-top: 22px;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: #F3E8FF;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(255, 255, 255, 0.25);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .snow-footer {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      margin-top: 30px;
+      line-height: 0;
+    }
+
+    .snow-footer svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .footer-caption {
+      background: #FFFFFF;
+      color: var(--purple-deep);
+      text-align: center;
+      padding: 6px 16px 22px;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .merci-screen {
+      text-align: center;
+      padding: 28px 14px;
+    }
+
+    .merci-title {
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin: 0 0 12px 0;
+      line-height: 1;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-decor">
+    <div class="light-rays"></div>
+    <svg class="hanging-stars" viewBox="0 0 340 180" fill="none">
+      <line x1="60" y1="0" x2="60" y2="65" stroke="white" stroke-width="1.5"/>
+      <polygon points="60,65 65,78 79,78 68,86 72,99 60,91 48,99 52,86 41,78 55,78" stroke="white" stroke-width="1.8"/>
+      <line x1="145" y1="0" x2="145" y2="105" stroke="white" stroke-width="1.5"/>
+      <polygon points="145,105 150,118 164,118 153,126 157,139 145,131 133,139 137,126 126,118 140,118" stroke="white" stroke-width="1.8"/>
+      <line x1="230" y1="0" x2="230" y2="52" stroke="white" stroke-width="1.5"/>
+      <polygon points="230,52 234,62 245,62 236,68 239,79 230,72 221,79 224,68 215,62 226,62" stroke="white" stroke-width="1.6"/>
+      <line x1="295" y1="0" x2="295" y2="85" stroke="white" stroke-width="1.5"/>
+      <polygon points="295,85 299,95 310,95 301,101 304,112 295,105 286,112 289,101 280,95 291,95" stroke="white" stroke-width="1.6"/>
+      <circle cx="45" cy="130" r="2.5" fill="white" opacity="0.6"/>
+      <circle cx="190" cy="40" r="2" fill="white" opacity="0.5"/>
+      <circle cx="265" cy="145" r="3" fill="white" opacity="0.4"/>
+    </svg>
+    <svg class="watermark-chevron" viewBox="0 0 400 420" fill="none">
+      <path d="M40 20 L340 165 L340 255 L40 400 L40 315 L245 210 L40 105 Z" stroke="white" stroke-width="5"/>
+    </svg>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="accenture-brand" aria-label="Accenture">
+        <span class="accenture-chevron">&gt;</span>
+        <span class="accenture-word">accenture</span>
+      </div>
+      <span class="session-tag" id="counter-text">0 / 3 préférés</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <div class="hero-header">
+      <span class="hero-badge">Ateliers de l'après-midi</span>
+      <h1>Festival Accenture Construct</h1>
+      <p>Chaque atelier contribue à la création du festival. Choisissez l'équipe que vous souhaitez rejoindre cet après-midi.</p>
+    </div>
+
+    <!-- Bannière illustrée des ateliers (masquée automatiquement si le fichier image n'est pas encore déposé) -->
+    <div class="hero-banner-wrap" id="banner-container">
+      <img src="banniere-ateliers.jpg" alt="Ateliers de l'après-midi — Festival Accenture Construct" onerror="document.getElementById('banner-container').style.display='none'">
+    </div>
+
+    <div id="form-wrapper">
+      <section class="glass-card">
+        <h2 class="step-title">
+          <span class="step-num">1</span>
+          <span>Vos informations</span>
+        </h2>
+
+        <div class="input-grid">
+          <div class="field-group">
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" placeholder="Votre prénom" required>
+          </div>
+          <div class="field-group">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" placeholder="Votre nom" required>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="email">Email Accenture / Pro</label>
+          <input type="email" id="email" placeholder="prenom.nom@accenture.com" required>
+        </div>
+      </section>
+
+      <section class="glass-card">
+        <h2 class="step-title">
+          <span class="step-num">2</span>
+          <span>Vos préférences — Ateliers de l'après-midi</span>
+        </h2>
+
+        <div class="legend-bar">
+          <span class="pill pill-fav">★ 1 clic : Préféré (max 3)</span>
+          <span class="pill pill-veto">✕ 2 clics : Éviter (max 2)</span>
+          <span class="pill pill-neu">○ 3 clics : Neutre</span>
+        </div>
+
+        <div id="ateliers-list"></div>
+
+        <button class="submit-btn" id="btn-submit" onclick="sendVoeux()">
+          <span>VALIDER MES CHOIX</span>
+          <span>&gt;</span>
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="snow-footer">
+    <svg viewBox="0 0 1440 170" fill="none" preserveAspectRatio="none">
+      <path d="M170 25 L132 72 L152 72 L120 112 L145 112 L110 152 L230 152 L195 112 L220 112 L188 72 L208 72 Z" fill="white"/>
+      <path d="M255 68 L232 98 L244 98 L224 126 L286 126 L266 98 L278 98 Z" fill="white" opacity="0.9"/>
+      <path d="M0 95 C 320 65, 580 145, 920 120 C 1180 100, 1320 80, 1440 95 L 1440 170 L 0 170 Z" fill="white"/>
+    </svg>
+    <div class="footer-caption">Festival Accenture Construct • Ateliers de l'après-midi</div>
+  </footer>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/a/macros/kenober.fr/s/AKfycbyh6AJuzEjUCKyL-akBbpzgIjVvn9ZhX3rHgZFlvcY16h2RTkmHuRKbPgIbXsVZ59HS/exec";
+
+  const ATELIERS = [
+    {
+      titre: "Production du Festival",
+      desc: "Orchestration générale, ambiance, rythme et coulisses de l'événement"
+    },
+    {
+      titre: "Conférence : la Keynote temps réel",
+      desc: "Conception et animation de la prise de parole phare sur la grande scène"
+    },
+    {
+      titre: "Raise your voice",
+      desc: "Le rythme dans la peau"
+    },
+    {
+      titre: "Exposition",
+      desc: "L'intelligence manuelle pour un parcours visuel et immersif"
+    },
+    {
+      titre: "Studio Courts-Métrages",
+      desc: "Réalisation vidéo, storytelling et projections"
+    },
+    {
+      titre: "La Rédaction du Festival",
+      desc: "Reportages live, interviews et gazette de l'événement"
+    }
+  ];
+
+  let states = {};
+
+  function renderAteliers() {
+    const container = document.getElementById('ateliers-list');
+    container.innerHTML = "";
+    ATELIERS.forEach((at, idx) => {
+      states[idx] = 0;
+      let btn = document.createElement('button');
+      btn.type = "button";
+      btn.className = "atelier-btn";
+      btn.id = "at_" + idx;
+      btn.innerHTML = `
+        <div class="atelier-info">
+          <span class="atelier-title">${at.titre}</span>
+          <span class="atelier-desc">${at.desc}</span>
+        </div>
+        <span class="atelier-status" id="status_${idx}">○ Neutre</span>
+      `;
+      btn.onclick = () => toggleState(idx);
+      container.appendChild(btn);
+    });
+    updateProgress();
+  }
+
+  function toggleState(idx) {
+    let favCount = Object.values(states).filter(v => v === 1).length;
+    let vetoCount = Object.values(states).filter(v => v === 2).length;
+
+    let current = states[idx];
+    let next = (current + 1) % 3;
+
+    if (next === 1 && favCount >= 3) next = (vetoCount < 2) ? 2 : 0;
+    if (next === 2 && vetoCount >= 2) next = 0;
+
+    states[idx] = next;
+    const btn = document.getElementById("at_" + idx);
+    const status = document.getElementById("status_" + idx);
+
+    btn.className = "atelier-btn";
+    if (next === 0) { status.innerText = "○ Neutre"; }
+    if (next === 1) { btn.classList.add("state-fav"); status.innerText = "★ Préféré"; }
+    if (next === 2) { btn.classList.add("state-veto"); status.innerText = "✕ Éviter"; }
+
+    updateProgress();
+  }
+
+  function updateProgress() {
+    let favCount = Object.values(states).filter(v => v === 1).length;
+    let pct = Math.min(100, (favCount / 3) * 100);
+    document.getElementById('progress-fill').style.width = pct + "%";
+    document.getElementById('counter-text').innerText = `${favCount} / 3 préférés`;
+  }
+
+  function sendVoeux() {
+    const prenom = document.getElementById('prenom').value.trim();
+    const nom = document.getElementById('nom').value.trim();
+    const email = document.getElementById('email').value.trim();
+
+    if (!prenom || !nom || !email) return alert("Merci de remplir votre prénom, nom et email.");
+
+    let favs = [], vetos = [];
+    ATELIERS.forEach((at, idx) => {
+      if (states[idx] === 1) favs.push(at.titre);
+      if (states[idx] === 2) vetos.push(at.titre);
+    });
+
+    if (favs.length === 0) return alert("Sélectionnez au moins 1 atelier préféré.");
+
+    const btn = document.getElementById('btn-submit');
+    btn.disabled = true;
+    btn.innerHTML = `<span>ENREGISTREMENT...</span>`;
+
+    const payload = JSON.stringify({ prenom, nom, email, favs, vetos });
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: payload
+    })
+    .then(r => r.json())
+    .then(res => {
+      if (res.success) {
+        document.getElementById('progress-fill').style.width = "100%";
+        document.getElementById('counter-text').innerText = "Confirmé ✓";
+        document.getElementById('form-wrapper').innerHTML = `
+          <section class="glass-card merci-screen">
+            <h2 class="merci-title">MERCI !</h2>
+            <p style="font-size: 17px; font-weight: 600; margin: 0 0 8px 0;">
+              Vos choix pour les ateliers de l'après-midi sont enregistrés, ${prenom}.
+            </p>
+            <p style="color: var(--text-muted); font-size: 14.5px; max-width: 440px; margin: 0 auto;">
+              Les équipes du Festival Accenture Construct seront constituées en tenant compte au maximum de vos préférences.
+            </p>
+          </section>`;
+      } else {
+        alert("Erreur : " + res.error);
+        btn.disabled = false;
+        btn.innerHTML = `<span>VALIDER MES CHOIX</span><span>&gt;</span>`;
+      }
+    })
+    .catch(() => {
+      alert("Erreur réseau. Merci de réessayer.");
+      btn.disabled = false;
+      btn.innerHTML = `<span>VALIDER MES CHOIX</span><span>&gt;</span>`;
+    });
+  }
+
+  renderAteliers();
+</script>
+</body>
+</html>
