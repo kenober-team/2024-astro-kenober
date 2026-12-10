@@ -572,10 +572,9 @@
   </footer>
 
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxtZDBNNtQbWuDoWIuVOsGprhpO3T4S_NbMUuF5uqca4hHvnuEgq6C1jTACM8-WVI2f/exec";
-
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzHMcO_uVRGkhXOBHw2n7dKjONbF8GrBKn-N0P2AUIXdGqL-YXoe6lUNl_BCC87DOUS/exec";
   const ATELIERS = [
-    {
+    {   
       titre: "Production du Festival",
       desc: "Orchestration générale, ambiance, rythme et coulisses de l'événement"
     },
@@ -654,7 +653,7 @@
     document.getElementById('counter-text').innerText = `${favCount} / 3 préférés`;
   }
 
-  function sendVoeux() {
+ function sendVoeux() {
     const prenom = document.getElementById('prenom').value.trim();
     const nom = document.getElementById('nom').value.trim();
     const email = document.getElementById('email').value.trim();
@@ -680,7 +679,14 @@
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: payload
     })
-    .then(r => r.json())
+    .then(async r => {
+      const text = await r.text();
+      try {
+        return JSON.parse(text);
+      } catch (parseErr) {
+        throw new Error(`Réponse non-JSON (HTTP ${r.status}) : ${text.substring(0, 150)}`);
+      }
+    })
     .then(res => {
       if (res.success) {
         document.getElementById('progress-fill').style.width = "100%";
@@ -696,18 +702,48 @@
             </p>
           </section>`;
       } else {
-        alert("Erreur : " + res.error);
+        afficherErreurDebug(prenom, nom, email, favs, vetos, "Erreur serveur Apps Script : " + res.error);
         btn.disabled = false;
         btn.innerHTML = `<span>VALIDER MES CHOIX</span><span>&gt;</span>`;
       }
     })
-    .catch(() => {
-      alert("Erreur réseau. Merci de réessayer.");
+    .catch(err => {
+      afficherErreurDebug(prenom, nom, email, favs, vetos, err.message || err.toString());
       btn.disabled = false;
       btn.innerHTML = `<span>VALIDER MES CHOIX</span><span>&gt;</span>`;
     });
   }
 
+  function afficherErreurDebug(prenom, nom, email, favs, vetos, detailErreur) {
+    console.error("DEBUG ATELIERS :", detailErreur);
+    const sujet = encodeURIComponent(`[DEBUG Ateliers] Erreur inscription - ${prenom} ${nom}`);
+    const corps = encodeURIComponent(
+      `Bonjour Laurent,\n\nUne erreur est survenue lors de la validation de mes choix :\n` +
+      `- Participant : ${prenom} ${nom} (${email})\n` +
+      `- Favoris : ${favs.join(", ")}\n` +
+      `- À éviter : ${vetos.join(", ")}\n` +
+      `- Erreur technique : ${detailErreur}\n` +
+      `- URL cible : ${SCRIPT_URL}\n` +
+      `- Navigateur : ${navigator.userAgent}`
+    );
+
+    let box = document.getElementById('debug-box');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'debug-box';
+      box.style.cssText = "margin-top:16px; padding:14px; border-radius:12px; background:rgba(220,38,38,0.25); border:1px solid #FCA5A5; font-size:13.5px; line-height:1.4;";
+      document.getElementById('btn-submit').after(box);
+    }
+    box.innerHTML = `
+      <strong>⚠️ Impossible d'enregistrer vos choix :</strong><br>
+      <span style="opacity:0.9; font-family:monospace; font-size:12px;">${detailErreur}</span><br><br>
+      <a href="mailto:laurent@kenober.fr?subject=${sujet}&body=${corps}" 
+         style="display:inline-block; padding:8px 14px; background:#FFFFFF; color:#3B096C; font-weight:800; border-radius:8px; text-decoration:none;">
+        ✉️ Signaler le problème à Laurent
+      </a>
+    `;
+  }
+  
   renderAteliers();
 </script>
 </body>
